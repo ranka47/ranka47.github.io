@@ -17,7 +17,7 @@ Run `python scripts/check_site.py` to validate HTML structure, metadata, JSON-LD
 - `css/site.css`: responsive layout, system typography, focus states, reduced-motion and print styles.
 - `files/CV.tex` and `files/CV.pdf`: editable LaTeX resume and compiled PDF. Build with `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=files files/CV.tex` from the repo root. Check the rendered PDF after edits.
 
-Existing report and talk URLs are preserved. Legacy theme files are retained but are no longer loaded by the redesigned pages.
+Existing report and talk URLs are preserved. The unused Bootstrap, jQuery, and Font Awesome theme assets have been removed; the redesigned site has no client-side runtime dependencies.
 
 ## Search and agent access
 
