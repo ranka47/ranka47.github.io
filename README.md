@@ -2,6 +2,10 @@
 
 A static, accessible portfolio hosted at https://ranka47.github.io/. The checked-in HTML is the deployable site: no JavaScript framework, package install, external fonts, or build service is required.
 
+## Design
+
+The homepage is a connected work map: a central profile links to memory and evaluation, buyer profiles, search diversity, and writing. At phone widths it becomes a vertical trail using the same native links and reading order. Selected work remains available as ordinary sections below the map, including a small buyer-profile architecture diagram. The visual system uses a dotted drawing grid, blue connection lines, compact annotations, and career stops.
+
 ## Preview and check
 
 From this directory, run `python -m http.server 8765 --bind 127.0.0.1` and open http://127.0.0.1:8765/. Use an HTTP server rather than opening HTML as a local file because URLs are rooted at `/`.
