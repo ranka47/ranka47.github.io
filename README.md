@@ -4,7 +4,7 @@ A static, accessible portfolio hosted at https://ranka47.github.io/. The checked
 
 ## Design
 
-The homepage is a connected work map: a central profile links to memory and evaluation, buyer profiles, search diversity, and writing. At phone widths it becomes a vertical trail using the same native links and reading order. Selected work remains available as ordinary sections below the map, including a small buyer-profile architecture diagram. The visual system uses a dotted drawing grid, blue connection lines, compact annotations, and career stops.
+The homepage is a connected work map with comfortable body type and restrained headings. Six project stories preserve problem, ownership, decisions, and outcomes. Native disclosures let readers explore details; a small local script adds company filters, expand/collapse controls, and a compact work-and-education timeline showing one chapter at a time. On narrow screens, its milestones scroll horizontally. Without JavaScript, all projects and the native timeline disclosures remain accessible. The script also reveals destinations when a link targets a filtered project or timeline chapter.
 
 ## Preview and check
 
@@ -14,18 +14,19 @@ Run `python scripts/check_site.py` to validate HTML structure, metadata, JSON-LD
 
 ## Editing
 
-- `index.html`: current profile, selected work, experience, education, contact.
+- `index.html`: current profile, detailed project stories, combined work/education timeline, contact.
+- `js/site.js`: optional project filters, disclosure controls, and compact timeline. Keep all content and native navigation usable without it.
 - `projects/index.html`: earlier research, projects, publications, and talks.
 - `writing/index.html`: writing index.
 - `writing/ai-coding-assistants/index.html`: October 2025 LinkedIn post, with the original source linked. Preserve the author's wording when updating presentation.
 - `css/site.css`: responsive layout, system typography, focus states, reduced-motion and print styles.
 - `files/CV.tex` and `files/CV.pdf`: editable LaTeX resume and compiled PDF. Build with `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=files files/CV.tex` from the repo root. Check the rendered PDF after edits.
 
-Existing report and talk URLs are preserved. The unused Bootstrap, jQuery, and Font Awesome theme assets have been removed; the redesigned site has no client-side runtime dependencies.
+Existing report and talk URLs are preserved. The unused Bootstrap, jQuery, and Font Awesome theme assets have been removed; the redesigned site has no third-party runtime dependencies. Its small deferred script progressively enhances content already present in HTML.
 
 ## Search and agent access
 
-- Meaningful static HTML, one H1 per page, descriptive links, and normal navigation expose content without JavaScript.
+- Meaningful static HTML, one H1 per page, descriptive links, native disclosures, and normal navigation expose content without JavaScript.
 - Each page has a unique title, description, canonical URL, and social-preview metadata.
 - The homepage has Schema.org `ProfilePage`/`Person` JSON-LD; the writing sample has `Article` data with a linked author. Keep structured data consistent with visible claims.
 - `profile.json` provides an explicitly linked, machine-readable professional profile.

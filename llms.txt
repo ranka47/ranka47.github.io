@@ -1,6 +1,6 @@
 # Sumeet Ranka
 
-> Sumeet Ranka is a Senior Applied ML Engineer at Shopify. His work spans buyer-profile infrastructure, personalization, Sidekick memory, and LLM evaluations. Previously at Microsoft, Huawei, Phenomic AI, and Samsung.
+> Sumeet Ranka is a Senior Applied ML Engineer at Shopify. His work spans buyer-profile infrastructure, personalization, Sidekick memory, and LLM evaluations. Previously in Microsoft’s Bing Multimedia team, and at Huawei, Phenomic AI, and Samsung.
 
 ## Primary pages
 - [Profile, selected work, experience, and contact](https://ranka47.github.io/): Current professional overview and confirmed production outcomes.
