@@ -4,7 +4,9 @@ A static, accessible portfolio hosted at https://ranka47.github.io/. The checked
 
 ## Design
 
-The homepage is a connected work map with comfortable body type and restrained headings. Its desktop composition is capped at 1120px, with a fixed portrait column and bounded project cards. The original portrait aspect ratio is preserved at every breakpoint; wider monitors do not turn the image into a cropped banner. Below 900px, the identity block moves above a two-column project grid; phones use a single column. Six project stories preserve problem, ownership, decisions, and outcomes. Native disclosures let readers explore details; a small local script adds company filters, expand/collapse controls, and a compact work-and-education timeline showing one chapter at a time. On narrow screens, its milestones scroll horizontally. Without JavaScript, all projects and the native timeline disclosures remain accessible. The script also reveals destinations when a link targets a filtered project or timeline chapter.
+The homepage leads with a concise introduction and a full-color portrait, followed immediately by an interactive work-and-education timeline. Selecting a role shows the actual project stories, ownership, decisions, and outcomes for that chapter. Education entries include qualifications, research, and co-curricular contributions. Six project stories are preserved inside their company chapters instead of duplicated in a separate project wall. The current Shopify chapter opens by default.
+
+The layout is capped at 1120px for landscape readability. The portrait retains its original aspect ratio. Native disclosures expose deeper project details; a small local script selects chapters, expands their details, and reveals the correct company when following a project link. The active milestone stays visible when the viewport changes. Without JavaScript, every chapter and project remains in semantic HTML with native disclosures.
 
 ## Preview and check
 
@@ -12,12 +14,12 @@ From this directory, run `python -m http.server 8765 --bind 127.0.0.1` and open 
 
 Run `python scripts/check_site.py` to validate HTML structure, metadata, JSON-LD, local links and fragment targets, the sitemap, and the machine-readable profile. A GitHub Actions workflow runs the same checks on pushes and pull requests; it does not deploy.
 
-For layout changes, inspect actual landscape viewports at 1366×768 and 1920×1080, as well as a larger 2560px-wide monitor, the 900px breakpoint, and a 320px-wide phone. Check portrait proportions, card clipping, horizontal overflow, and the complete timeline. Do not use the narrow embedded preview as the desktop acceptance check.
+For layout changes, inspect actual landscape viewports at 1366×768 and 1920×1080, as well as a larger 2560px-wide monitor, the 900px breakpoint, and a 320px-wide phone. Check portrait proportions, horizontal overflow, timeline placement immediately after the introduction, chapter switching, and project deep links. Do not use the narrow embedded preview as the desktop acceptance check.
 
 ## Editing
 
 - `index.html`: current profile, detailed project stories, combined work/education timeline, contact.
-- `js/site.js`: optional project filters, disclosure controls, and compact timeline. Keep all content and native navigation usable without it.
+- `js/site.js`: chapter selection, disclosure controls, responsive timeline alignment, and project deep links. Keep all content and native navigation usable without it.
 - `projects/index.html`: earlier research, projects, publications, and talks.
 - `writing/index.html`: writing index.
 - `writing/ai-coding-assistants/index.html`: October 2025 LinkedIn post, with the original source linked. Preserve the author's wording when updating presentation.
