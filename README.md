@@ -4,13 +4,15 @@ A static, accessible portfolio hosted at https://ranka47.github.io/. The checked
 
 ## Design
 
-The homepage is a connected work map with comfortable body type and restrained headings. Six project stories preserve problem, ownership, decisions, and outcomes. Native disclosures let readers explore details; a small local script adds company filters, expand/collapse controls, and a compact work-and-education timeline showing one chapter at a time. On narrow screens, its milestones scroll horizontally. Without JavaScript, all projects and the native timeline disclosures remain accessible. The script also reveals destinations when a link targets a filtered project or timeline chapter.
+The homepage is a connected work map with comfortable body type and restrained headings. Its desktop composition is capped at 1120px, with a fixed portrait column and bounded project cards. The original portrait aspect ratio is preserved at every breakpoint; wider monitors do not turn the image into a cropped banner. Below 900px, the identity block moves above a two-column project grid; phones use a single column. Six project stories preserve problem, ownership, decisions, and outcomes. Native disclosures let readers explore details; a small local script adds company filters, expand/collapse controls, and a compact work-and-education timeline showing one chapter at a time. On narrow screens, its milestones scroll horizontally. Without JavaScript, all projects and the native timeline disclosures remain accessible. The script also reveals destinations when a link targets a filtered project or timeline chapter.
 
 ## Preview and check
 
 From this directory, run `python -m http.server 8765 --bind 127.0.0.1` and open http://127.0.0.1:8765/. Use an HTTP server rather than opening HTML as a local file because URLs are rooted at `/`.
 
 Run `python scripts/check_site.py` to validate HTML structure, metadata, JSON-LD, local links and fragment targets, the sitemap, and the machine-readable profile. A GitHub Actions workflow runs the same checks on pushes and pull requests; it does not deploy.
+
+For layout changes, inspect actual landscape viewports at 1366×768 and 1920×1080, as well as a larger 2560px-wide monitor, the 900px breakpoint, and a 320px-wide phone. Check portrait proportions, card clipping, horizontal overflow, and the complete timeline. Do not use the narrow embedded preview as the desktop acceptance check.
 
 ## Editing
 
