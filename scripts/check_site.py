@@ -36,7 +36,7 @@ class Page(HTMLParser):
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
         if tag=='script':
             if a.get('type')=='application/ld+json': self.json_text=''
-            elif a.get('src') != '/js/site.js' or 'defer' not in a:
+            elif (a.get('src') or '').partition('?')[0] != '/js/site.js' or 'defer' not in a:
                 self.fail('Only the local deferred progressive-enhancement script is allowed')
 
     def handle_data(self, data):
