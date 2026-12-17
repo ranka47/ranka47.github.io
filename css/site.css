@@ -17,7 +17,7 @@ p+p {margin-top:1rem}
 em {font-style:normal;color:var(--accent)}
 .shell {
   --page-gutter: 40px;
-  width: min(920px, calc(100% - var(--page-gutter) - var(--page-gutter)));
+  width: min(960px, calc(100% - var(--page-gutter) - var(--page-gutter)));
   margin-inline: auto;
 }
 .measure {max-width:720px}
@@ -27,7 +27,6 @@ em {font-style:normal;color:var(--accent)}
   position: sticky;
   top: 0;
   z-index: 10;
-
   background: var(--paper);
 }
 .header-inner {
@@ -56,7 +55,6 @@ em {font-style:normal;color:var(--accent)}
   width: 36px;
   height: 36px;
   background: var(--ink);
-  border-radius: 50%;
   font: 700 15px/1 var(--sans);
   color: white;
 }
@@ -105,17 +103,6 @@ em {font-style:normal;color:var(--accent)}
 .work-copy p {font-size:15px}
 .outcome {border-left:4px solid var(--accent);padding:12px 18px;background:#e7ecf7;margin-top:25px!important;font-size:14px!important}
 .outcome>span {font:10px/1.6 var(--mono);text-transform:uppercase;display:block;color:var(--accent);margin-bottom:6px}
-.profile-diagram {border:1px solid var(--line);padding:20px;margin-top:24px;background:#fafbfe;font:11px/1.6 var(--mono)}
-.profile-diagram figcaption {color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:20px}
-.diagram-source {border:1px solid var(--accent);color:var(--accent);padding:8px 15px;display:table;margin:auto;background:white}
-.diagram-branches {display:grid;grid-template-columns:1fr 1.5fr;gap:25px;position:relative;margin-top:25px}
-.diagram-branches:before {content:'';position:absolute;left:20%;right:30%;top:-13px;border-top:1px solid var(--line)}
-.diagram-branches>div {border:1px solid var(--line);padding:10px;position:relative;background:white}
-.diagram-branches>div:before {content:'';position:absolute;top:-13px;left:50%;height:12px;border-left:1px solid var(--line)}
-.diagram-branches span, .diagram-branches strong {display:block}
-.diagram-branches span {font-size:9px;color:var(--muted)}
-.diagram-branches strong {font-weight:500;margin-top:5px}
-.experience-band {border-block:1px solid var(--ink);background:var(--surface)}
 .experience-layout {display:grid;grid-template-columns:1fr 1.7fr;gap:90px}
 .sticky-label {position:sticky;top:110px;align-self:start}
 .sticky-label .muted {font-size:14px;margin-top:22px;margin-bottom:22px;max-width:320px}
@@ -219,10 +206,6 @@ html {scroll-padding-top:120px}
 .tag {font-size:9px;max-width:none;margin:0}
 .work-copy h3 {font-size:23px}
 .work-copy p {font-size:14px}
-.profile-diagram {padding:16px}
-.diagram-branches {grid-template-columns:1fr;gap:15px}
-.diagram-branches:before {left:50%;right:auto;top:-25px;bottom:0;border-top:0;border-left:1px solid var(--line)}
-.diagram-branches>div:before {top:-16px;height:15px}
 .experience-layout {grid-template-columns:1fr;gap:35px}
 .sticky-label {position:static}
 .timeline {margin-left:5px;padding-left:23px}
@@ -257,7 +240,6 @@ body {background:white;color:black;font-size:10pt}
 .shell {width:100%}
 .section, .page-intro {padding-block:20px}
 .work-row, .experience-layout, .about-layout {display:block}
-.experience-band {background:white}
 .sticky-label {position:static}
 .role, .work-row, .feature {break-inside:avoid}
 a {color:inherit}
@@ -271,10 +253,6 @@ body { font-size: 18px; }
 h1, h2, h3 { font-weight: 600; }
 .eyebrow { font-size: 13px; }
 .file-type { font-size: 12px; }
-.journey-invite { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 27px 0; border-block: 2px solid var(--ink); text-decoration: none; }
-.journey-invite strong { font-size: 30px; letter-spacing: -.04em; }
-.journey-invite > span { font: 14px/1.5 var(--mono); }
-.journey-invite:hover { background: var(--signal); }
 .section { padding-block: 90px; }
 .section-heading { grid-template-columns: 1.4fr 1fr; gap: 48px; }
 .section-heading h2, .sticky-label h2 { font-size: clamp(32px, 3.6vw, 46px); }
@@ -299,41 +277,6 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); 
 .outcome { padding: 24px 28px; margin: 28px 0 !important; font-size: 17px !important; border-left-width: 6px; }
 .outcome > span { font-size: 12px; margin-bottom: 10px; }
 .outcome > strong { display: block; color: var(--accent); font-size: clamp(26px, 2.7vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; margin-bottom: 14px; }
-.project-detail { border-top: 1px solid var(--line); }
-.project-detail:last-child { border-bottom: 1px solid var(--line); }
-.project-detail summary { cursor: pointer; position: relative; list-style: none; padding: 22px 40px 22px 0; font-weight: 700; font-size: 19px; line-height: 1.45; color: var(--ink); }
-summary::-webkit-details-marker { display: none; }
-.project-detail summary::after { content: '+'; position: absolute; right: 6px; top: 16px; font: 30px/1.5 var(--mono); color: var(--accent); }
-.project-detail[open] summary::after { content: '−'; }
-.project-detail summary:hover { color: var(--accent); }
-.detail-body { padding: 0 0 28px; }
-.detail-body p + p { margin-top: 18px; }
-.detail-body a { display: inline-block; margin-top: 18px; }
-.profile-diagram { font-size: 16px; padding: 24px; }
-.profile-diagram figcaption { font-size: 13px; }
-.diagram-branches span { font-size: 13px; }
-.diagram-branches strong { font-weight: 650; }
-.journey-timeline { position: relative; padding: 0; margin: 60px 0 0; list-style: none; }
-.journey-timeline::before { content: ''; position: absolute; top: 12px; bottom: 40px; left: 50%; width: 3px; background: var(--accent); }
-.journey-event { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; margin-bottom: 34px; scroll-margin-top: 120px; }
-.journey-event::before { content: ''; position: absolute; left: calc(50% - 7px); top: 14px; width: 17px; height: 17px; background: var(--accent); border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--accent); border-radius: 50%; }
-.journey-date { grid-column: 2; grid-row: 1; font: 700 18px/1.5 var(--mono); color: var(--accent); padding-top: 8px; }
-.journey-chapter { grid-column: 1; grid-row: 1; background: var(--paper); border: 2px solid var(--line); }
-.journey-event:nth-child(even) .journey-date { grid-column: 1; text-align: right; }
-.journey-event:nth-child(even) .journey-chapter { grid-column: 2; }
-.journey-chapter summary { padding: 28px; list-style: none; cursor: pointer; }
-.journey-chapter:hover, .journey-chapter[open] { border-color: var(--accent); }
-.journey-kind { font: 13px/1.5 var(--mono); text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 14px; }
-.journey-chapter h3 { font-size: 30px; margin-bottom: 14px; }
-.journey-role { display: block; font-size: 16px; font-weight: 700; }
-.journey-desc { display: block; font-size: 17px; margin-top: 16px; line-height: 1.65; }
-.chapter-action { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 25px; }
-.chapter-action > span { font-size: 22px; transition: transform .2s; }
-.journey-chapter[open] .chapter-action > span { transform: rotate(45deg); }
-.journey-chapter .detail-body { padding: 0 28px 28px; font-size: 17px; }
-.education-event .journey-chapter { border-top: 3px solid var(--accent); }
-.education-event::before { border-radius: 0; background: var(--signal); }
-.journey-resume { margin-top: 20px; }
 .text-link { font-size: 16px; }
 .feature h3 { font-size: 34px; }
 .feature > p:not(.eyebrow), .about-layout h2+p, .about-layout .muted { font-size: 18px; }
@@ -350,16 +293,11 @@ summary::-webkit-details-marker { display: none; }
 .resource-links, .talks a, .byline, .article-end, .back-link { font-size: 16px; }
 @media (max-width: 1100px) {
 .work-row { grid-template-columns: 160px minmax(0,1fr); gap: 32px; }
-.journey-event { column-gap: 60px; }
-.journey-chapter h3 { font-size: 26px; }
 .contact-inner { display: block; }
 .contact-links { margin-top: 32px; }
 }
 @media (max-width: 700px) {
 html { scroll-padding-top: 125px; }
-.journey-invite { flex-wrap: wrap; gap: 8px 20px; }
-.journey-invite strong { font-size: 28px; }
-.journey-invite > span { font-size: 13px; }
 .section { padding-block: 60px; }
 .section-heading { display: block; }
 .section-heading > p { margin-top: 25px; font-size: 18px; }
@@ -374,16 +312,6 @@ html { scroll-padding-top: 125px; }
 .work-filters button { font-size: 15px; padding: 10px 14px; }
 .work-controls button { font-size: 14px; }
 .work-controls p { font-size: 12px; }
-.project-detail summary { font-size: 18px; }
-.journey-timeline { margin-top: 38px; }
-.journey-timeline::before { left: 9px; }
-.journey-event { display: block; padding-left: 39px; margin-bottom: 32px; }
-.journey-event::before { left: 2px; top: 7px; }
-.journey-date, .journey-event:nth-child(even) .journey-date { text-align: left; font-size: 16px; padding: 0 0 16px; }
-.journey-chapter summary { padding: 22px; }
-.journey-chapter .detail-body { padding: 0 22px 22px; }
-.journey-chapter h3 { font-size: 27px; }
-.journey-role { font-size: 16px; }
 .feature-grid, .about-layout { grid-template-columns: 1fr; gap: 28px; }
 .feature h3 { font-size: 30px; }
 .contact-links > a { font-size: 18px; overflow-wrap: anywhere; }
@@ -395,32 +323,18 @@ html { scroll-padding-top: 125px; }
 .prose { font-size: 18px; }
 }
 @media (max-width: 450px) {
-.journey-invite strong { width: 100%; order: -1; }
-.journey-chapter summary { padding: 18px; }
-.journey-chapter .detail-body { padding: 0 18px 18px; }
-.journey-chapter h3 { font-size: 25px; }
-.diagram-branches { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 @media print {
-.work-tools, .journey-invite { display: none; }
+.work-tools { display: none; }
 .work-row[hidden] { display: block !important; }
-.journey-timeline::before, .journey-event::before { display: none; }
-.journey-event { display: block; padding: 0; break-inside: avoid; }
-.journey-date { text-align: left !important; }
-.journey-chapter { border: 0; }
-.journey-chapter summary { padding: 12px 0; }
-.chapter-action { display: none; }
 }
 :root { --accent: #365c9b; --signal: #d6e3ef; }
 .work-copy h3, .section-heading h2 { font-weight: 600; }
 .section { padding-block: 65px; }
-.journey-invite { border-width: 1px; }
-.journey-invite strong { font-weight: 600; }
-.journey-invite:hover { background: #e6ecf5; }
-.work-label p, .project-detail summary { font-weight: 600; }
+.work-label p { font-weight: 600; }
 .outcome { background: #e9eef6; border-left-width: 3px; }
 .feature { border-top-width: 2px; }
 .feature h3 { font-weight: 600; }
@@ -429,221 +343,164 @@ html { scroll-padding-top: 125px; }
   --text: #304a50; --muted: #52676b; --line: #c8d6ce;
   --accent: #086e73; --signal: #f4c58c;
 }
-.journey-invite:hover { background: #f9ebd7; }
 .outcome { background: #e2f0eb; border-left-color: #08777a; }
-.profile-diagram { background: #f7fbf8; }
-.diagram-source { background: #e0f1ec; }
-.experience-band { background: #e0efec; border-color: #9ebfb5; }
 .feature { background: #edf3e5; border-color: #b9ccb0; border-top-color: #457445; }
 .feature-writing { background: #fae8da; border-color: #e5c8b2; border-top-color: #a45437; }
 .contact-band { background: #125760; }
 .contact-inner .eyebrow { color: #f8cd98; }
 .contact-band a:hover { color: #f8cd98; }
 code { background: #e0eee9; }
-/* Homepage */
-.profile-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
-  gap: 40px;
-  align-items: center;
-  padding: 36px 26px 44px;
-}
-.profile-photo {
-  grid-area: 1 / 2;
-  border-radius: 48% 48% 10px 10px;
-  overflow: hidden;
-  box-shadow: 8px 8px 0 #9cd7cb;
-}
-.profile-photo img { width: 100%; height: auto; }
-.profile-introduction h1 { font: 400 clamp(42px, 5.3vw, 64px)/1.1 Georgia, serif; letter-spacing: -.045em; }
-.profile-role { margin-top: 8px; font-size: 19px; color: var(--ink); }
-.profile-role strong { color: var(--accent); font-weight: 600; }
-.profile-context { max-width: 49ch; margin-top: 14px; font-size: 17px; line-height: 1.55; }
-.profile-resume { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 16px; font-weight: 600; }
-.profile-resume span { margin-left: 4px; }
 
-.home .experience-band { background: none; border: 0; }
-.home .experience-band > .section { padding: 0; container-type: inline-size; }
-.journey-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#journey-title { font-size: 26px; letter-spacing: -.03em; }
-.compact-journey .journey-bar {
-  background: #114e54;
-  color: white;
-  padding: 20px 28px 12px;
-  border-radius: 18px 18px 0 0;
+/* The portrait and timeline share a column, as do the introduction and work. */
+.home {
+  --index-width: 252px;
+  --column-gap: clamp(36px, 5vw, 68px);
+  --sea: #006963;
+  --rust: #ab4828;
 }
-.compact-journey #journey-title { color: #fffaf2; }
-.journey-controls { display: flex; gap: 8px; }
-.journey-controls button {
+.bio, .career {
   display: grid;
-  place-items: center;
-  border: 1px solid #92c7c4;
-  background: transparent;
-  color: white;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  padding: 0;
-  font: 22px/1 'Segoe UI', sans-serif;
+  grid-template-columns: var(--index-width) minmax(0, 1fr);
+  column-gap: var(--column-gap);
 }
-.journey-controls button:disabled { opacity: .38; cursor: default; }
-.journey-controls button:enabled:hover { color: var(--ink); background: #fffaf2; }
-.journey-nav {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  background: #114e54;
-  padding: 2px 0 16px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+.bio { padding-block: 34px; align-items: center; }
+.bio img {
+  width: 100%;
+  max-width: 226px;
+  height: auto;
+  box-shadow: 8px 8px 0 #81c6b9;
+  margin-bottom: 8px;
 }
-.journey-nav::-webkit-scrollbar { display: none; }
-.journey-stop {
+.bio h1, #work h3 { font: 400 clamp(48px, 5vw, 66px)/1.06 Georgia, serif; letter-spacing: -.045em; }
+.bio-role { margin-top: 10px; font-size: 20px; line-height: 1.4; color: var(--ink); }
+.bio-role strong, #work strong { color: var(--sea); font-weight: 650; }
+.bio-role + p { max-width: 49ch; margin-top: 14px; font-size: 18px; line-height: 1.55; }
+.bio-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+.bio-links a, .view-all { font: 600 16px/1.6 var(--sans); color: var(--sea); }
+.bio-links span { color: var(--rust); }
+.bio-links a:hover, .view-all:hover { color: var(--rust); }
+.career {
+  align-items: start;
+  padding: 30px 0 40px;
+  border-block: 1px solid #abc6be;
+}
+.career-index { position: sticky; top: 92px; }
+#career-title { font-size: 20px; line-height: 1.35; letter-spacing: -.025em; }
+.milestones { margin: 14px 0; }
+.milestones a {
   display: flex;
-  flex: 0 0 calc(100% / var(--visible-stops, 8));
-  scroll-snap-align: start;
-  min-width: 0;
-  flex-direction: column;
   align-items: center;
   position: relative;
-  border: 0;
-  background: transparent;
-  padding: 6px 4px;
-  color: #c9e1df;
-  font-weight: 400;
+  min-height: 46px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
 }
-.journey-stop span { font-size: 14px; margin-bottom: 25px; font-variant-numeric: tabular-nums; }
-.journey-stop strong { font-size: 15px; font-weight: 500; line-height: 1.3; text-wrap: balance; }
-.journey-stop::before {
-  content: '';
-  position: absolute;
-  top: 38px;
-  height: 1px;
-  background: #79a6a5;
-  inset-inline: 0;
-}
-.journey-stop:first-child::before { left: 50%; }
-.journey-stop:last-child::before { right: 50%; }
-.journey-stop::after {
-  content: '';
-  position: absolute;
-  top: 33px;
-  box-sizing: border-box;
+.milestones span { padding-left: 5px; width: 76px; flex: none; font: 14px/1.4 var(--mono); color: var(--muted); }
+.milestones a::before, .milestones a::after { content: ''; position: absolute; }
+.milestones a::before { left: 52px; inset-block: 0; width: 1px; background: #96bcb2; }
+.milestones a:first-child::before { top: 50%; }
+.milestones a:last-child::before { bottom: 50%; }
+.milestones a::after {
+  left: 47px;
   width: 11px;
   height: 11px;
+  box-sizing: border-box;
+  border: 2px solid #538e87;
+  background: var(--paper);
   border-radius: 50%;
-  border: 2px solid #b2d7d3;
-  background: #114e54;
 }
-.journey-stop[data-kind=education]::after { border-radius: 1px; transform: rotate(45deg); }
-.journey-stop:hover { color: white; }
-.journey-stop:hover::after { background: white; }
-.journey-stop[aria-pressed=true] { color: #ffcf95; }
-.journey-stop[aria-pressed=true] strong { font-weight: 700; }
-.journey-stop[aria-pressed=true]::after { border-color: #ffcf95; background: #ffcf95; box-shadow: 0 0 0 5px #ffcf9530; }
-.journey-stop:focus-visible, .journey-controls button:focus-visible { outline-color: #ffcf95; outline-offset: -2px; }
-.compact-journey .journey-timeline { margin: 0; }
-.compact-journey .journey-timeline::before, .compact-journey .journey-event::before { display: none; }
-.compact-journey .journey-event {
-  display: block;
-  background: #e5f2ee;
-  margin: 0;
-  padding: 22px 30px 14px;
-  border-radius: 0 0 18px 18px;
-  scroll-margin-top: 10px;
-}
-.compact-journey .journey-chapter { border: 0; background: transparent; }
-.compact-journey .journey-kind, .compact-journey .journey-desc, .compact-journey .chapter-action { display: none; }
-.journey-heading { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 14px; padding-bottom: 18px; }
-.compact-journey .journey-chapter h3 { margin: 0; font-size: 25px; }
-.compact-journey .journey-role { font: 400 16px/1.45 var(--sans); grid-column: 1 / -1; }
-.compact-journey .journey-date, .compact-journey .journey-event:nth-child(even) .journey-date {
-  grid-area: 1 / 2;
-  font: 500 15px/1.5 var(--sans);
-  color: var(--muted);
-  padding: 0;
-}
-.compact-journey .journey-chapter .detail-body { padding: 0; font-size: 17px; }
-.compact-journey .journey-chapter > .detail-body > p:last-of-type { margin-bottom: 12px; }
-.chapter-project { border-top: 1px solid #b7d4cc; scroll-margin-top: 12px; }
-.chapter-project .project-detail { border: 0; }
-.chapter-project .project-detail summary { display: block; padding: 17px 46px 17px 0; }
-.chapter-project h4 { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 0; font-size: 18px; font-weight: 600; }
-.project-result { color: var(--accent); font-size: 16px; font-weight: 500; white-space: nowrap; }
-.chapter-project .project-detail summary::after {
+.milestones .school::after { border-radius: 0; border-color: var(--rust); transform: rotate(45deg); }
+.milestones a:hover { color: var(--sea); text-decoration: underline; }
+.milestones a[aria-current] { font-weight: 700; color: var(--sea); background: #dbefe7; }
+.milestones a[aria-current] span { color: inherit; }
+.milestones a[aria-current]::after { border-color: var(--sea); background: var(--sea); box-shadow: 0 0 0 4px #badfd3; }
+.view-all { background: none; border: 0; padding: 4px 0; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+#work article + article { margin-top: 38px; padding-top: 32px; border-top: 1px solid var(--line); }
+#work article[hidden] + article { border: 0; margin: 0; padding: 0; }
+#work header {
   display: grid;
-  place-items: center;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #c8e6de;
-  font: 20px/1 var(--sans);
+  grid-template-columns: auto max-content;
+  align-items: baseline;
+  column-gap: 12px;
 }
-.chapter-project .project-detail summary:hover::after, .chapter-project .project-detail[open] summary::after { background: var(--accent); color: white; }
-.chapter-project .project-detail .detail-body { max-width: 70ch; padding-bottom: 24px; }
-.chapter-project p { font-size: 16px; line-height: 1.65; }
-.chapter-project h5 { margin: 18px 0 4px; font-size: 17px; color: var(--ink); }
-.home .site-footer { padding: 28px 0; }
+#work h3 { font-size: 36px; color: var(--sea); letter-spacing: -.035em; }
+#work header p { font-size: 16px; line-height: 1.45; color: var(--muted); margin: 5px 0 0; grid-column: 1 / -1; }
+#work header .dates { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--rust); margin: 0; }
+#work section { margin-top: 22px; }
+#work section + section { padding-top: 20px; border-top: 1px solid var(--line); }
+#work h4 { margin: 0 0 8px; font: 600 20px/1.35 var(--sans); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+#work p { font-size: 17px; line-height: 1.58; }
+#work section p + p { margin-top: 10px; }
+#work .decisions { border-top: 0; padding: 18px 22px; background: #e4f2ec; }
+#work .decisions b { font-weight: 600; color: var(--sea); }
+#work a { color: var(--sea); }
+.home .site-footer { padding: 24px 0; }
 .home-contact .contact-heading { display: block; margin-top: 0; }
 .contact-heading h2 { margin-bottom: 4px; font-size: 17px; font-weight: 600; }
 .contact-heading a { overflow-wrap: anywhere; }
-.home-contact .footer-inner { font: 14px/1.55 var(--sans); }
+.home-contact .footer-inner { font: 15px/1.55 var(--sans); }
 .home-contact .footer-links { gap: 10px 20px; }
 
-@container (width < 816px) { .journey-nav { --visible-stops: 6; } }
-@container (width < 612px) { .journey-nav { --visible-stops: 5; } }
-@container (width < 510px) { .journey-nav { --visible-stops: 4; } }
-@container (width < 408px) { .journey-nav { --visible-stops: 3; } }
-@container (width < 288px) { .journey-nav { --visible-stops: 2; } }
-@media (min-width: 801px) and (max-height: 820px) {
-  .profile-intro { grid-template-columns: 1fr 206px; padding-block: 22px 30px; }
-  .profile-introduction h1 { font-size: 54px; }
-  .compact-journey .journey-bar { padding-block: 14px 8px; }
-  .journey-nav { padding-bottom: 10px; }
-  .compact-journey .journey-event { padding-block: 14px 8px; }
-  .journey-heading { padding-bottom: 12px; }
-  .chapter-project .project-detail summary { padding-block: 14px; }
+@media (max-height: 630px) { .career-index { position: static; } }
+@media (max-width: 920px) {
+  .home { --index-width: 228px; --column-gap: 32px; }
+  .milestones a { font-size: 15px; }
+  .milestones span { width: 68px; }
+  .bio img { max-width: 200px; }
+  #work header { display: flex; flex-direction: column; }
+  #work header .dates { order: 1; margin-top: 3px; }
 }
-@media (max-width: 800px) {
-  .profile-intro { grid-template-columns: minmax(0,1fr) 28%; gap: 28px; padding: 28px 12px 36px 0; }
-  .profile-role { font-size: 17px; }
-  .chapter-project h4 { flex-direction: column; align-items: start; gap: 3px; }
+@media (min-width: 761px) and (max-height: 820px) {
+  .bio { padding-block: 24px; }
+  .bio h1 { font-size: 52px; }
+  .bio img { max-width: 204px; }
+  .bio-role + p, .bio-links { margin-top: 12px; }
+  .career { padding-top: 24px; }
+  .milestones { margin: 8px 0; }
+  #work section { margin-top: 16px; }
+  #work section + section { padding-top: 14px; }
+  #work section p { font-size: 16px; line-height: 1.5; }
+  .milestones a { min-height: 40px; }
 }
-@media (max-width: 700px) {
-  .compact-journey .journey-bar { padding: 15px 16px 8px; }
-  .journey-controls button { width: 36px; height: 36px; }
-  #journey-title { font-size: 21px; }
-  .compact-journey .journey-event { padding: 18px 16px 6px; }
-  .journey-heading { display: flex; flex-direction: column; gap: 4px; }
-  .compact-journey .journey-chapter h3 { font-size: 22px; }
-  .compact-journey .journey-role { font-size: 15px; }
-  .compact-journey .journey-date, .compact-journey .journey-event:nth-child(even) .journey-date { font-size: 14px; }
-
-  .journey-stop strong { font-size: 14px; }
-  .chapter-project h4 { font-size: 17px; }
-  .project-result { white-space: normal; font-size: 15px; }
+@media (max-width: 760px) {
+  .home { --index-width: min(31%, 164px); --column-gap: 24px; }
+  .bio { padding-block: 24px; }
+  .bio h1 { font-size: clamp(38px, 7vw, 46px); }
+  .bio-role, .bio-role + p { font-size: 16px; margin-top: 8px; }
+  .bio-links { gap: 6px 16px; margin-top: 12px; }
+  .bio-links a { font-size: 15px; }
+  .career { display: block; padding-block: 20px 28px; }
+  .career-index { position: static; }
+  .milestones { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 14px; margin: 10px 0; }
+  .milestones a { min-height: 44px; font-size: 15px; }
+  .milestones a:nth-child(5)::before { top: 50%; }
+  .milestones a:nth-child(4)::before { bottom: 50%; }
+  #work { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 18px; }
+  #work h3 { font-size: 32px; }
+  #work p { font-size: 16px; }
+  #work .decisions { padding: 16px; }
+  #work h4 { font-size: 19px; }
 }
-@media (max-width: 600px) {
-  .profile-intro { grid-template-columns: 1fr 36%; padding: 26px 6px 26px 0; gap: 12px; }
-  .profile-introduction { display: contents; }
-  .profile-introduction h1 { align-self: end; font-size: clamp(36px, 9vw, 46px); }
-  .profile-role { margin: 0; align-self: start; line-height: 1.4; font-size: 16px; }
-  .profile-photo { grid-row: 1 / 3; box-shadow: 5px 5px 0 #9cd7cb; }
-  .profile-context, .profile-resume { grid-column: 1/-1; margin: 0; font-size: 16px; justify-self: start; }
-  .profile-context { max-width: none; margin-top: 6px; }
-}
-@media (max-width: 375px) {
-  .journey-controls { gap: 4px; }
-  .journey-controls button { width: 32px; height: 32px; }
-  #journey-title { font-size: 18px; }
+@media (max-width: 540px) {
+  .bio { grid-template-columns: 34% minmax(0, 1fr); gap: 12px 22px; }
+  .bio img { grid-row: 1 / 3; box-shadow: 5px 5px 0 #81c6b9; }
+  .bio-copy { display: contents; }
+  .bio h1 { align-self: end; font-size: clamp(34px, 9vw, 43px); }
+  .bio-role { align-self: start; font-size: 16px; margin: 0; }
+  .bio-role + p, .bio-links { grid-column: 1 / -1; margin: 0; }
+  .bio-links { gap: 8px 22px; }
+  #career-title { font-size: 19px; }
+  .milestones { grid-template-columns: .9fr 1.1fr; column-gap: 8px; }
+  .milestones a { font-size: 14px; }
+  .milestones span { padding-left: 2px; width: 52px; font-size: 12px; }
+  .milestones a::before { left: 38px; }
+  .milestones a::after { left: 33px; }
 }
 @media print {
-  .profile-photo, .profile-resume, .journey-controls, .journey-nav { display: none; }
-  .profile-intro { display: block; padding: 0; }
-  .compact-journey #journey-title { color: black; }
-  .compact-journey .journey-event[hidden] { display: block !important; }
-  .compact-journey .journey-event { break-inside: auto; }
+  .bio img, .career-index, .bio-links { display: none; }
+  .bio, .career, #work article[hidden] { display: block !important; }
+  #work header, #work h4 { break-after: avoid; }
 }

@@ -1,89 +1,66 @@
-/* Content is authored in HTML; this script selects one detailed chapter at a time. */
+/* The HTML is a complete, linked work history even when scripts are disabled. */
 (() => {
-  const journey = document.querySelector('#experience');
-  if (!journey) return;
-  const events = [...journey.querySelectorAll('.journey-event')];
-  const controls = journey.querySelector('.journey-controls');
-  const steps = [...controls.querySelectorAll('button')];
-  let currentIndex = -1;
-  const axis = document.createElement('div');
-  axis.className = 'journey-nav';
-  axis.setAttribute('role', 'group');
-  axis.setAttribute('aria-label', 'Choose a work or education chapter');
-  const names = ['IIT Guwahati', 'Flipkart', 'Samsung', 'University of Toronto', 'Phenomic AI', 'Huawei', 'Bing Multimedia', 'Shopify'];
-  const stops = events.map((event, index) => {
-    const stop = document.createElement('button');
-    stop.type = 'button'; stop.className = 'journey-stop';
-    stop.dataset.kind = event.classList.contains('education-event') ? 'education' : 'work';
-    stop.setAttribute('aria-controls', event.id);
-    const year = document.createElement('span');
-    year.textContent = event.querySelector('.journey-date').textContent.match(/\d{4}/)[0];
-    const name = document.createElement('strong'); name.textContent = names[index];
-    stop.append(year, name); axis.append(stop);
-    const chapter = event.querySelector('details.journey-chapter');
-    const panel = document.createElement('article'); panel.className = 'journey-chapter';
-    const heading = document.createElement('header'); heading.className = 'journey-heading';
-    const summary = chapter.querySelector('summary');
-    while (summary.firstChild) heading.append(summary.firstChild);
-    heading.append(event.querySelector('.journey-date'));
-    panel.append(heading, chapter.querySelector('.detail-body')); chapter.replaceWith(panel);
-    stop.addEventListener('click', () => selectChapter(event.id));
-    stop.addEventListener('keydown', e => {
-      const destination = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: events.length - 1}[e.key];
-      if (!events[destination]) return;
-      e.preventDefault();
-      selectChapter(events[destination].id);
-      stops[destination].focus({preventScroll: true});
+  const work = document.getElementById('work');
+  if (!work) return;
+  const links = [...document.querySelectorAll('.milestones a')];
+  const entries = links.map(link => document.getElementById(link.hash.slice(1)));
+  const toggle = document.querySelector('.view-all');
+  let current = entries[0];
+  let expanded = false;
+
+  function display(entry, all = false) {
+    current = entry;
+    expanded = all;
+    entries.forEach((item, index) => {
+      item.hidden = !all && item !== entry;
+      if (!all && item === entry) links[index].setAttribute('aria-current', 'location');
+      else links[index].removeAttribute('aria-current');
     });
-    return stop;
-  });
-  function selectChapter(id) {
-    const selectedIndex = events.findIndex(event => event.id === id);
-    if (selectedIndex < 0) return;
-    currentIndex = selectedIndex;
-    steps.forEach(step => {
-      step.disabled = !events[currentIndex + Number(step.dataset.step)];
-    });
-    events.forEach((event, index) => {
-      event.hidden = index !== selectedIndex;
-      stops[index].setAttribute('aria-pressed', String(index === selectedIndex));
-    });
-    alignSelectedStop();
+    toggle.textContent = all ? 'Show only ' + entry.querySelector('h3').textContent : 'Show full history';
   }
-  function alignSelectedStop() {
-    const stop = stops.find(button => button.getAttribute('aria-pressed') === 'true');
-    if (!stop) return;
-    const buttonBox = stop.getBoundingClientRect();
-    const axisBox = axis.getBoundingClientRect();
-    if (buttonBox.left < axisBox.left || buttonBox.right > axisBox.right) {
-      axis.scrollLeft += buttonBox.left - axisBox.left - (axis.clientWidth - buttonBox.width) / 2;
+
+  function fromLocation() {
+    const target = document.getElementById(location.hash.slice(1));
+    const entry = target?.closest('#work > article');
+    if (entry) {
+      display(entry);
+      target.scrollIntoView({block: 'start', behavior: 'instant'});
+    } else if (!target) display(entries[0]);
+  }
+
+  function choose(index, keyboard = false) {
+    const entry = entries[index];
+    display(entry);
+    if (location.hash !== links[index].hash) history.pushState(null, '', links[index].hash);
+    const top = work.getBoundingClientRect().top;
+    if (keyboard && matchMedia('(max-width: 760px)').matches) {
+      links[index].scrollIntoView({block: 'nearest'});
+    } else if (top < 70 || top > innerHeight * .55) {
+      work.scrollIntoView({block: 'start'});
     }
   }
-  steps.forEach(step => step.addEventListener('click', () => {
-    const next = events[currentIndex + Number(step.dataset.step)];
-    if (next) selectChapter(next.id);
-  }));
-  controls.hidden = false;
-  journey.querySelector('.journey-timeline').before(axis);
-  journey.classList.add('compact-journey');
-  selectChapter('shopify');
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(alignSelectedStop).observe(axis);
-  function revealDestination(hash) {
-    if (!hash || hash === '#') return;
-    let id;
-    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
-    const target = document.getElementById(id);
-    const event = target?.closest('.journey-event');
-    if (event) selectChapter(event.id);
-    const details = target?.querySelector(':scope > details.project-detail');
-    if (details) details.open = true;
-  }
-  document.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href]');
-    if (!anchor) return;
-    const url = new URL(anchor.href);
-    if (url.origin === location.origin && url.pathname === location.pathname) revealDestination(url.hash);
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      choose(index);
+    });
+    link.addEventListener('keydown', event => {
+      const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 }[event.key];
+      if (!links[next]) return;
+      event.preventDefault();
+      links[next].focus({preventScroll: true});
+      choose(next, true);
+    });
   });
-  window.addEventListener('hashchange', () => revealDestination(location.hash));
-  revealDestination(location.hash);
+
+  toggle.addEventListener('click', () => {
+    display(current, !expanded);
+    (expanded ? work : current).scrollIntoView({block: 'start'});
+  });
+  toggle.hidden = false;
+  display(current);
+  fromLocation();
+  window.addEventListener('hashchange', fromLocation);
 })();

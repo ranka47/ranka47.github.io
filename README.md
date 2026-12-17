@@ -4,9 +4,9 @@ A static, accessible portfolio hosted at https://ranka47.github.io/. The checked
 
 ## Design
 
-The homepage leads with a concise introduction and a full-color portrait, followed immediately by an interactive work-and-education timeline. Selecting a role shows the actual project stories, ownership, decisions, and outcomes for that chapter. Education entries include qualifications, research, and co-curricular contributions. Six project stories are preserved inside their company chapters instead of duplicated in a separate project wall. The current Shopify chapter opens by default.
+The homepage pairs a full-color portrait with a short introduction, then a reverse-chronological timeline with a reading column. The 960px layout switches to a two-column timeline above the text on phones. All eight milestones are visible without horizontal scrolling.
 
-The site uses a centered column up to 920px wide. The timeline shows complete milestones at each breakpoint. Use the previous and next controls, select a milestone, or use the arrow keys, Home and End while focused on a milestone. The portrait retains its original aspect ratio. Each project row pairs the title with a result or area of work. Native disclosures expose deeper project details. A small local script selects chapters and reveals the correct company when following a project link. The active milestone stays visible when the viewport changes. Without JavaScript, every chapter and project remains in semantic HTML with native disclosures.
+Shopify opens by default. Selecting any company or school displays the whole entry with its projects, decisions and results. “Show full history” displays every entry together. Timeline links support keyboard navigation with Up, Down, Home and End. The entries and projects are static HTML. Existing company, school and project links keep their fragment IDs. Without JavaScript the timeline links lead to entries in a continuous document.
 
 ## Preview and check
 
@@ -19,7 +19,7 @@ For layout changes, inspect actual landscape viewports at 1366×768 and 1920×10
 ## Editing
 
 - `index.html`: current profile, detailed project stories, combined work/education timeline, contact.
-- `js/site.js`: chapter selection, disclosure controls, responsive timeline alignment, and project deep links. Keep all content and native navigation usable without it.
+- `js/site.js`: timeline navigation, full history mode and project deep links. Keep all content and native navigation usable without it.
 - `projects/index.html`: earlier research, projects, publications, and talks.
 - `writing/index.html`: writing index.
 - `writing/ai-coding-assistants/index.html`: October 2025 LinkedIn post, with the original source linked. Preserve the author's wording when updating presentation.
