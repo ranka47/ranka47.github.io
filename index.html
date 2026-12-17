@@ -6,11 +6,11 @@
   <title>Sumeet Ranka | Applied ML Engineer · Production AI &amp; Personalization</title>
   <meta name="description" content="Sumeet Ranka is a Senior Applied ML Engineer at Shopify, building buyer profiles, AI memory systems, and LLM evaluations. Previously Microsoft, Huawei, and Samsung.">
   <meta name="author" content="Sumeet Ranka">
-  <meta name="theme-color" content="#fffaf2">
+  <meta name="theme-color" content="#fdfbf8">
 
   <link rel="canonical" href="https://ranka47.github.io/">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.css?v=folio-2">
+  <link rel="stylesheet" href="/css/site.css?v=folio-4">
   <link rel="alternate" type="application/json" href="/profile.json" title="Sumeet Ranka: structured profile">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sumeet Ranka | Applied ML Engineer · Production AI &amp; Personalization">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Sumeet Ranka">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://ranka47.github.io/", "name": "Sumeet Ranka", "mainEntity": {"@type": "Person", "@id": "https://ranka47.github.io/#person", "name": "Sumeet Ranka", "url": "https://ranka47.github.io/", "image": "https://ranka47.github.io/img/profile.jpg", "jobTitle": "Senior Applied ML Engineer", "worksFor": {"@type": "Organization", "name": "Shopify"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Toronto"}, {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Guwahati"}], "sameAs": ["https://github.com/ranka47", "https://www.linkedin.com/in/ranka47/"], "knowsAbout": ["Applied machine learning", "LLM evaluation", "AI memory systems", "Personalization", "ML infrastructure"]}}</script>
-  <script src="/js/site.js?v=folio-2" defer></script>
+  <script src="/js/site.js?v=folio-4" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,9 +69,13 @@
               <p>Senior Applied ML Engineer</p>
             </header>
             <section id="buyer-profiles">
-              <h4>Buyer profiles for recommendations and shopping agents</h4>
+              <h4>Personalization from a shared buyer profile</h4>
               <p>I designed a shared profile for search, recommendations, Storefront Agent and Shop Agent. Our distilled, fine-tuned model generates <strong>30M+ profiles a day</strong> from 395 days of buyer activity.</p>
-              <p>Recommendations needed every detail, but chat responses had to omit brand names. I led the rollout of a lightweight filter trained by teammates. We cache the filtered text per conversation and store only one profile.</p>
+              <figure class="routing" aria-label="Two uses of the same buyer profile">
+                <div class="source"><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="18" cy="8" rx="12" ry="4.5"/><path d="M6 8v20a12 4.5 0 0 0 24 0V8M6 18a12 4.5 0 0 0 24 0"/></svg><b>One stored <br>buyer profile</b></div>
+                <div class="branch"><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h5v5H5zM15 9.5h16M5 16h5v5H5zM15 18.5h12M5 25h5v5H5zM15 27.5h8"/></svg><div><b>Recommendations</b><span>Full profile for ranking</span></div></div>
+                <div class="branch"><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h26v20H16l-8 6v-6H5zM11 12h14M11 18h9"/></svg><div><b>Storefront Agent &amp; Shop Agent</b><span>Brand-free profile cached per chat</span></div></div>
+              </figure>
             </section>
             <section id="memory">
               <h4>Sidekick memory and multilingual evaluation</h4>
@@ -80,6 +84,7 @@
             </section>
             <section class="decisions">
               <h4>Engineering decisions</h4>
+              <p><b>How to prevent brand leakage.</b> I led the design and rollout of a lightweight filter that teammates trained. It removes brand names and simplifies sentences while preserving buyer interests. Caching the result within a conversation avoids repeated inference.</p>
               <p><b>Where to keep buyer data.</b> I worked with the central data team to extend retention from 90 to 395 days. Shared BigQuery and key-value tables let us apply privacy checks in one place and avoid maintaining a second store as schemas changed.</p>
               <p><b>When to update profiles.</b> The long-term model uses a self-healing training pipeline. I separated long-term interests from short-term updates to avoid recomputing each profile. Real-time updates and coverage of 70M+ profiles a day were our next goals.</p>
               <p><b>How to control memory costs.</b> I led the cost investigation for Sidekick and recommended moving away from Vertex AI after weighing reliability and freshness. I worked with stakeholders to preserve our Google partnership for Bigtable and Kubernetes. A teammate led the migration.</p>
@@ -94,7 +99,12 @@
             </header>
             <section id="search-diversity">
               <h4>Fewer repeated images in Bing recommendations</h4>
-              <p>I led a five-month effort across Bing Platform, infrastructure, UX and data science. We cut in-session image duplicates from <strong>11% to 2.6%</strong> and reduced server processing time by 15.17%.</p>
+              <p>I led a five-month effort across Bing Platform, infrastructure, UX and data science. We reduced repeated images and cut server processing time by <strong>15.17%</strong>.</p>
+              <figure class="comparison">
+                <figcaption>Share of duplicate images in a session</figcaption>
+                <div>Before <span style="--amount: 100%"></span><b>11%</b></div>
+                <div>After <span style="--amount: 23.636%"></span><b>2.6%</b></div>
+              </figure>
               <p>A new deduplication approach became available midway through the project. I evaluated the tradeoffs, secured leadership support to switch designs and coordinated the changes across teams.</p>
             </section>
             <section>
@@ -113,6 +123,11 @@
             <section id="embedded-inference">
               <h4>Running models on Huawei’s neural processors</h4>
               <p>In-car device engineers, model developers and consumer app teams were solving the same integration problem independently. I designed a shared framework that let Kotlin and Java apps run models on Huawei’s neural processing units.</p>
+              <figure class="process" aria-label="How an app runs a model on the device">
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10 4 18l9 8m10-16 9 8-9 8M21 5l-6 26"/></svg><b>Kotlin or Java app</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10v8H3zM23 5h10v8H23zM13 23h10v8H13zM8 13v5h20v-5M18 18v5"/></svg><b>Shared JNI framework</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h20v20H8zM13 13h10v10H13zM13 3v5m5-5v5m5-5v5M13 28v5m5-5v5m5-5v5M3 13h5m-5 5h5m-5 5h5m20-10h5m-5 5h5m-5 5h5"/></svg><b>Huawei NPU</b></div>
+              </figure>
               <p>I became the point person for the Java Native Interface and embedded ML architecture, shared implementation guidance across teams and mentored four co-op interns.</p>
             </section>
             <section>
@@ -130,6 +145,11 @@
             <section id="cell-imaging">
               <h4>Measuring how cancer cells interact</h4>
               <p>I built and deployed a pipeline that segmented cells in microscopy images of mixed cultures and extracted features from individual cells. I used supervised and semi-supervised methods to classify the cells and study interactions between lung cancer cells and fibroblasts.</p>
+              <figure class="process" aria-label="Microscopy analysis workflow">
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="11" r="6"/><circle cx="25" cy="11" r="8"/><circle cx="15" cy="26" r="7"/><path d="M8 11h2m14 0h2m-12 15h2"/></svg><b>Mixed cell culture</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v13H3zM18 4h15v14H18zM7 20h15v13H7z" stroke-dasharray="3 3"/><circle cx="9" cy="10.5" r="3.5"/><circle cx="25.5" cy="11" r="4"/><circle cx="14.5" cy="26.5" r="3.5"/></svg><b>Segment and classify</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="18" r="7"/><path d="M28 5q-12 15 2 26q-4-12 2-16zM13 9l7-4m-7 22 7 4"/></svg><b>Study interactions</b></div>
+              </figure>
               <p>The project received MITACS Accelerate funding during my graduate studies at the University of Toronto.</p>
             </section>
           </article>
@@ -142,7 +162,11 @@
             </header>
             <section>
               <h4>Machine learning and medical imaging</h4>
-              <p>I explored MRI reconstruction using denoising autoencoders, U-Net and perceptual GANs. I also worked on spatial interaction projects and earned a 4.0/4.0 GPA.</p>
+              <p>I explored three approaches to MRI reconstruction, worked on spatial interaction projects and earned a 4.0/4.0 GPA.</p>
+              <figure class="methods">
+                <figcaption>MRI reconstruction</figcaption>
+                <div><b>Denoising autoencoders</b><b>U-Net</b><b>Perceptual GANs</b></div>
+              </figure>
               <p><a href="/projects/">Explore the research archive ↗</a></p>
             </section>
           </article>
@@ -160,7 +184,12 @@
             </section>
             <section>
               <h4>Voice activity detection on a smart speaker</h4>
-              <p>I trained a human-presence detection model on the TIMIT dataset and validated it with TensorFlow Lite on a Tizen smart speaker. Validation time fell from <strong>7 to 2.9 seconds</strong>. Both projects received SPOT Awards.</p>
+              <p>I trained a human-presence detection model on the TIMIT dataset and validated it with TensorFlow Lite on a Tizen smart speaker. Both projects received SPOT Awards.</p>
+              <figure class="comparison">
+                <figcaption>Model validation time on the speaker</figcaption>
+                <div>Before <span style="--amount: 100%"></span><b>7 seconds</b></div>
+                <div>After <span style="--amount: 41.429%"></span><b>2.9 seconds</b></div>
+              </figure>
             </section>
           </article>
 
@@ -173,6 +202,11 @@
             <section>
               <h4>Testing a hierarchical database</h4>
               <p>I built functional and performance tests for a hierarchical data store and used them to identify bottlenecks and limitations in the architecture.</p>
+              <figure class="process" aria-label="Performance testing workflow">
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="18" cy="8" rx="12" ry="4.5"/><path d="M6 8v20a12 4.5 0 0 0 24 0V8M6 18a12 4.5 0 0 0 24 0"/></svg><b>Hierarchical store</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6v27h24V5h-6M12 3h12v5H12zM10 15l2 2 4-5m-6 12 2 2 4-5m3-6h7m-7 9h7"/></svg><b>Run tests</b></div>
+                <div><svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="11"/><path d="m23 23 9 9M8 15h4l2-6 3 12 2-6h3"/></svg><b>Find bottlenecks</b></div>
+              </figure>
             </section>
           </article>
 
@@ -188,7 +222,12 @@
             </section>
             <section>
               <h4>Technothlon and mentoring</h4>
-              <p>I helped organize Technothlon across 23 districts for <strong>5,000 students</strong>, secured Dainik Bhaskar as a national media partner and mentored eight first-year students.</p>
+              <p>I helped organize Technothlon, secured Dainik Bhaskar as a national media partner and mentored eight first-year students.</p>
+              <figure class="reach">
+                <figcaption>Technothlon outreach</figcaption>
+                <div><b>23 districts</b><b>5,000 students</b></div>
+                <div class="districts" aria-hidden="true"></div>
+              </figure>
             </section>
           </article>
         </div>

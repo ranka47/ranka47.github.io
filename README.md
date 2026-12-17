@@ -8,6 +8,8 @@ The homepage pairs a full-color portrait with a short introduction, then a rever
 
 Shopify opens by default. Selecting any company or school displays the whole entry with its projects, decisions and results. “Show full history” displays every entry together. Timeline links support keyboard navigation with Up, Down, Home and End. The entries and projects are static HTML. Existing company, school and project links keep their fragment IDs. Without JavaScript the timeline links lead to entries in a continuous document.
 
+Each milestone and article share a color inspired by the organization. Diagrams use inline icons with HTML labels. Before-and-after bars start at zero and use the original value as the full width. Keep the text labels and relative widths in sync when updating metrics.
+
 ## Preview and check
 
 From this directory, run `python -m http.server 8765 --bind 127.0.0.1` and open http://127.0.0.1:8765/. Use an HTTP server rather than opening HTML as a local file because URLs are rooted at `/`.
