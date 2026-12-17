@@ -1,4 +1,7 @@
 PM/
-README.md
 Bootstrap-4.0.0-alpha.6/
 Template 1/
+__pycache__/
+*.aux
+*.log
+*.out

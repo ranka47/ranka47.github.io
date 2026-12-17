@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://ranka47.github.io/#person",
+  "name": "Sumeet Ranka",
+  "url": "https://ranka47.github.io/",
+  "image": "https://ranka47.github.io/img/profile.jpg",
+  "jobTitle": "Senior Applied ML Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Shopify"
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Toronto"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Indian Institute of Technology Guwahati"
+    }
+  ],
+  "sameAs": [
+    "https://github.com/ranka47",
+    "https://www.linkedin.com/in/ranka47/"
+  ],
+  "knowsAbout": [
+    "Applied machine learning",
+    "LLM evaluation",
+    "AI memory systems",
+    "Personalization",
+    "ML infrastructure"
+  ]
+}
