@@ -6,7 +6,7 @@ A static, accessible portfolio hosted at https://ranka47.github.io/. The checked
 
 The homepage leads with a concise introduction and a full-color portrait, followed immediately by an interactive work-and-education timeline. Selecting a role shows the actual project stories, ownership, decisions, and outcomes for that chapter. Education entries include qualifications, research, and co-curricular contributions. Six project stories are preserved inside their company chapters instead of duplicated in a separate project wall. The current Shopify chapter opens by default.
 
-The homepage uses an 880px-wide reading column. The portrait retains its original aspect ratio. Native disclosures expose deeper project details. A small local script selects chapters and reveals the correct company when following a project link. The active milestone stays visible when the viewport changes. Without JavaScript, every chapter and project remains in semantic HTML with native disclosures.
+The site uses a centered column up to 920px wide. The timeline shows complete milestones at each breakpoint. Use the previous and next controls, select a milestone, or use the arrow keys, Home and End while focused on a milestone. The portrait retains its original aspect ratio. Each project row pairs the title with a result or area of work. Native disclosures expose deeper project details. A small local script selects chapters and reveals the correct company when following a project link. The active milestone stays visible when the viewport changes. Without JavaScript, every chapter and project remains in semantic HTML with native disclosures.
 
 ## Preview and check
 

@@ -3,6 +3,9 @@
   const journey = document.querySelector('#experience');
   if (!journey) return;
   const events = [...journey.querySelectorAll('.journey-event')];
+  const controls = journey.querySelector('.journey-controls');
+  const steps = [...controls.querySelectorAll('button')];
+  let currentIndex = -1;
   const axis = document.createElement('div');
   axis.className = 'journey-nav';
   axis.setAttribute('role', 'group');
@@ -22,13 +25,25 @@
     const heading = document.createElement('header'); heading.className = 'journey-heading';
     const summary = chapter.querySelector('summary');
     while (summary.firstChild) heading.append(summary.firstChild);
+    heading.append(event.querySelector('.journey-date'));
     panel.append(heading, chapter.querySelector('.detail-body')); chapter.replaceWith(panel);
     stop.addEventListener('click', () => selectChapter(event.id));
+    stop.addEventListener('keydown', e => {
+      const destination = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: events.length - 1}[e.key];
+      if (!events[destination]) return;
+      e.preventDefault();
+      selectChapter(events[destination].id);
+      stops[destination].focus({preventScroll: true});
+    });
     return stop;
   });
   function selectChapter(id) {
     const selectedIndex = events.findIndex(event => event.id === id);
     if (selectedIndex < 0) return;
+    currentIndex = selectedIndex;
+    steps.forEach(step => {
+      step.disabled = !events[currentIndex + Number(step.dataset.step)];
+    });
     events.forEach((event, index) => {
       event.hidden = index !== selectedIndex;
       stops[index].setAttribute('aria-pressed', String(index === selectedIndex));
@@ -40,9 +55,15 @@
     if (!stop) return;
     const buttonBox = stop.getBoundingClientRect();
     const axisBox = axis.getBoundingClientRect();
-    if (buttonBox.left < axisBox.left) axis.scrollLeft += buttonBox.left - axisBox.left;
-    else if (buttonBox.right > axisBox.right) axis.scrollLeft += buttonBox.right - axisBox.right;
+    if (buttonBox.left < axisBox.left || buttonBox.right > axisBox.right) {
+      axis.scrollLeft += buttonBox.left - axisBox.left - (axis.clientWidth - buttonBox.width) / 2;
+    }
   }
+  steps.forEach(step => step.addEventListener('click', () => {
+    const next = events[currentIndex + Number(step.dataset.step)];
+    if (next) selectChapter(next.id);
+  }));
+  controls.hidden = false;
   journey.querySelector('.journey-timeline').before(axis);
   journey.classList.add('compact-journey');
   selectChapter('shopify');
@@ -54,6 +75,8 @@
     const target = document.getElementById(id);
     const event = target?.closest('.journey-event');
     if (event) selectChapter(event.id);
+    const details = target?.querySelector(':scope > details.project-detail');
+    if (details) details.open = true;
   }
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href]');
